@@ -62,146 +62,234 @@ function generateHTML(projects) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hello 黑客松 — 社区项目墙</title>
 <meta name="description" content="hello 黑客松社区项目展示 — ${projects.length} 个项目，${totalStars} Stars">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='25' x='2' font-size='26'>👋</text></svg>">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='25' x='2' font-size='26'>⚡</text></svg>">
 <style>
 :root {
-  --bg: #fafafa;
-  --bg-card: #fff;
-  --text: #1a1a1a;
-  --text-secondary: #666;
-  --text-muted: #999;
-  --border: #eaeaea;
-  --accent: #e1624e;
-  --star: #e8b430;
-  --shadow: 0 1px 3px rgba(0,0,0,0.06);
-  --shadow-hover: 0 4px 16px rgba(0,0,0,0.1);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d0d0d;
-    --bg-card: #161616;
-    --text: #e5e5e5;
-    --text-secondary: #999;
-    --text-muted: #666;
-    --border: #262626;
-    --shadow: 0 1px 3px rgba(0,0,0,0.3);
-    --shadow-hover: 0 4px 20px rgba(0,0,0,0.5);
-  }
+  --bg: #0a0a0c;
+  --bg-card: #111115;
+  --text: #e0e0e0;
+  --text-secondary: #9090a0;
+  --text-muted: #585868;
+  --border: #1e1e28;
+  --border-glow: #2a2a38;
+  --accent: #00ff88;
+  --accent2: #7b61ff;
+  --accent3: #ff5e5e;
+  --star: #ffbe3f;
+  --glow-green: rgba(0,255,136,0.12);
+  --glow-purple: rgba(123,97,255,0.08);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "JetBrains Mono", "Noto Sans SC", monospace;
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* 背景动效：扫描线 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 120% 60% at 50% -10%, rgba(123,97,255,0.06), transparent 60%),
+    radial-gradient(ellipse 80% 40% at 80% 80%, rgba(0,255,136,0.04), transparent 50%);
+}
+
+/* 背景网格 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 100% 100% at 50% 0%, black 30%, transparent 70%);
 }
 
 header {
-  padding: 3rem 1.5rem 2rem;
+  padding: 3.5rem 1.5rem 2.5rem;
   text-align: center;
-  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(400px, 80vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-glow), transparent);
 }
 
 header h1 {
-  font-size: clamp(1.5rem, 1rem + 3vw, 2.2rem);
+  font-size: clamp(1.6rem, 1rem + 3.5vw, 2.4rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
+
+header h1 span { color: var(--text); -webkit-text-fill-color: var(--text); }
 
 header p {
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 0.88rem;
 }
 
 .stats {
   display: flex;
   justify-content: center;
-  gap: 1.5rem;
-  margin-top: 1rem;
-  font-size: 0.85rem;
+  gap: 2rem;
+  margin-top: 1.2rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
 }
 
 .stats strong {
-  color: var(--text);
-  font-size: 1.1rem;
+  display: block;
+  color: var(--accent);
+  font-size: 1.3rem;
+  font-weight: 700;
 }
 
 .search {
-  max-width: 480px;
-  margin: 1.5rem auto 0;
+  max-width: 440px;
+  margin: 1.8rem auto 0;
+  position: relative;
 }
 
 .search input {
   width: 100%;
-  padding: 0.65rem 1rem;
+  padding: 0.7rem 1rem 0.7rem 2.4rem;
   border: 1px solid var(--border);
-  border-radius: 0.5rem;
+  border-radius: 0.4rem;
   background: var(--bg-card);
   color: var(--text);
-  font-size: 0.9rem;
+  font-family: inherit;
+  font-size: 0.85rem;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.25s, box-shadow 0.25s;
 }
 
 .search input:focus {
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--glow-green);
+}
+
+.search::before {
+  content: ">";
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.85rem;
+  pointer-events: none;
 }
 
 .container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: 1.5rem 1.5rem 3rem;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 0.9rem;
 }
 
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 0.6rem;
-  padding: 1.25rem;
-  box-shadow: var(--shadow);
-  transition: box-shadow 0.2s, transform 0.2s;
+  border-radius: 0.5rem;
+  padding: 1.2rem;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
   cursor: pointer;
   text-decoration: none;
   color: inherit;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.7rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 卡片 hover 发光线 */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  opacity: 0;
+  transition: opacity 0.25s;
+  z-index: -1;
 }
 
 .card:hover {
-  box-shadow: var(--shadow-hover);
+  border-color: var(--accent);
+  box-shadow: 0 0 24px var(--glow-green), 0 4px 16px rgba(0,0,0,0.4);
   transform: translateY(-2px);
+}
+
+.card:hover::before {
+  opacity: 0.08;
 }
 
 .card-top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 .card-title {
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--text);
   word-break: break-word;
 }
 
+.card-title::before {
+  content: "$ ";
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.star-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  color: var(--star);
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: rgba(255,190,63,0.1);
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
 .card-desc {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--text-secondary);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -213,46 +301,69 @@ header p {
 .card-meta {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  font-size: 0.8rem;
+  gap: 0.6rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
+}
+
+.rank-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent2);
+  border: 1px solid var(--border);
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.2rem;
+}
+
+.lang-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid var(--border);
+  padding: 0.12rem 0.45rem;
+  border-radius: 0.2rem;
+  font-size: 0.7rem;
+}
+
+.lang-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .card-owner {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .card-owner img {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-}
-
-.star-badge {
-  display: flex;
-  align-items: center;
-  gap: 0.2rem;
-  color: var(--star);
-  font-weight: 600;
-}
-
-.lang-dot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex-shrink: 0;
+  border: 1px solid var(--border-glow);
 }
 
 footer {
   text-align: center;
   padding: 3rem 1.5rem;
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   border-top: 1px solid var(--border);
-  margin-top: 2rem;
+  position: relative;
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(300px, 60vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-glow), transparent);
 }
 
 footer a {
@@ -260,17 +371,17 @@ footer a {
   text-decoration: none;
 }
 
+footer a:hover { text-decoration: underline; }
+
 .empty {
   text-align: center;
-  padding: 3rem;
+  padding: 4rem 2rem;
   color: var(--text-muted);
 }
 
-.rank {
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  min-width: 1.2rem;
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  header { padding: 2.5rem 1rem 2rem; }
 }
 </style>
 </head>
@@ -336,17 +447,17 @@ function render(projects) {
     <a class="card" href="\${p.url}" target="_blank" rel="noopener">
       <div class="card-top">
         <span class="card-title">\${p.name}</span>
-        <span class="star-badge">★ \${p.stars}</span>
+        <span class="star-badge">\${p.stars}</span>
       </div>
-      <div class="card-desc">\${p.description || '暂无简介'}</div>
+      <div class="card-desc">\${p.description || '// 暂无简介'}</div>
       <div class="card-meta">
-        <span class="rank">#\${i + 1}</span>
-        \${p.language ? \`<span class="lang-dot" style="background:\${langColor(p.language)}" title="\${p.language}"></span> \${p.language}\` : ''}
+        <span class="rank-tag">#\${i + 1}</span>
+        \${p.language ? \`<span class="lang-tag"><span class="lang-dot" style="background:\${langColor(p.language)}"></span>\${p.language}</span>\` : ''}
         <span class="card-owner">
-          <img src="\${p.owner_avatar}&s=36" alt="" loading="lazy">
+          <img src="\${p.owner_avatar}&s=32" alt="" loading="lazy">
           @\${p.owner}
         </span>
-        <span style="margin-left:auto">\${timeAgo(p.updated_at)}</span>
+        <span style="margin-left:auto;color:var(--text-muted)">\${timeAgo(p.updated_at)}</span>
       </div>
     </a>
   \`).join('');
