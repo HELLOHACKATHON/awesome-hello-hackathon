@@ -63,7 +63,7 @@ function generateHTML(projects) {
 <title>hello 黑客松 — 社区项目墙</title>
 <meta name="description" content="hello 黑客松社区项目展示 — ${projects.length} 个项目，${totalStars} Stars">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='25' x='2' font-size='26'>⚡</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='8' r='4' fill='none' stroke='%2300ff88' stroke-width='2'/><line x1='16' y1='12' x2='16' y2='20' stroke='%2300ff88' stroke-width='2'/><line x1='16' y1='15' x2='10' y2='12' stroke='%2300ff88' stroke-width='2'/><line x1='16' y1='15' x2='22' y2='12' stroke='%2300ff88' stroke-width='2'/><line x1='16' y1='20' x2='10' y2='28' stroke='%2300ff88' stroke-width='2'/><line x1='16' y1='20' x2='22' y2='28' stroke='%2300ff88' stroke-width='2'/></svg>">
 <style>
 :root {
   --bg: #0a0a0c;
@@ -379,9 +379,59 @@ footer a:hover { text-decoration: underline; }
   color: var(--text-muted);
 }
 
+/* 火柴人装饰 */
+.stick-figure {
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.06;
+  animation: floaty 12s ease-in-out infinite;
+}
+.stick-figure svg { stroke: var(--accent); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.sf1 { top: 15%; left: 5%; width: 60px; height: 90px; animation-delay: 0s; }
+.sf2 { top: 60%; right: 8%; width: 45px; height: 68px; animation-delay: -4s; opacity: 0.04; }
+.sf3 { top: 35%; right: 15%; width: 50px; height: 75px; animation-delay: -8s; }
+.sf4 { bottom: 20%; left: 12%; width: 40px; height: 60px; animation-delay: -2s; opacity: 0.05; }
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-14px) rotate(1deg); }
+  50% { transform: translateY(-6px) rotate(-1deg); }
+  75% { transform: translateY(-18px) rotate(0.5deg); }
+}
+
+/* 带头部火柴人 */
+.buddy-stick {
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.04;
+  animation: buddyFloat 14s ease-in-out infinite;
+}
+.bs1 { top: 25%; left: 3%; width: 70px; height: 120px; animation-delay: 0s; }
+.bs2 { top: 70%; right: 5%; width: 55px; height: 95px; animation-delay: -5s; }
+@keyframes buddyFloat {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(20px, -15px); }
+  66% { transform: translate(-15px, -8px); }
+}
+
+/* header 火柴人小剧场 */
+.header-buddies {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin: 1.5rem 0 0.5rem;
+  opacity: 0.5;
+}
+.header-buddy { transition: opacity 0.3s; }
+.header-buddy:hover { opacity: 1; }
+.header-buddy svg { stroke: var(--accent2); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
 @media (max-width: 640px) {
   .grid { grid-template-columns: 1fr; }
   header { padding: 2.5rem 1rem 2rem; }
+  .stick-figure, .buddy-stick { display: none; }
 }
 </style>
 </head>
@@ -395,10 +445,25 @@ footer a:hover { text-decoration: underline; }
     <span><strong>${totalStars.toLocaleString()}</strong> Stars</span>
     <span>更新于 ${today}</span>
   </div>
+  <div class="header-buddies">
+    <span class="header-buddy"><svg width="36" height="54" viewBox="0 0 36 54"><circle cx="18" cy="8" r="7"/><line x1="18" y1="15" x2="18" y2="34"/><line x1="18" y1="22" x2="8" y2="16"/><line x1="18" y1="22" x2="28" y2="16"/><line x1="18" y1="34" x2="8" y2="48"/><line x1="18" y1="34" x2="28" y2="48"/></svg></span>
+    <span class="header-buddy"><svg width="36" height="54" viewBox="0 0 36 54"><circle cx="18" cy="8" r="7"/><line x1="18" y1="15" x2="18" y2="34"/><line x1="18" y1="22" x2="28" y2="16"/><line x1="18" y1="22" x2="8" y2="16"/><line x1="18" y1="34" x2="28" y2="48"/><line x1="18" y1="34" x2="8" y2="48"/></svg></span>
+    <span class="header-buddy"><svg width="36" height="54" viewBox="0 0 36 54"><circle cx="18" cy="8" r="7"/><line x1="18" y1="15" x2="18" y2="34"/><line x1="18" y1="22" x2="28" y2="16"/><line x1="18" y1="22" x2="8" y2="16"/><line x1="18" y1="34" x2="28" y2="48"/><line x1="18" y1="34" x2="8" y2="48"/></svg></span>
+    <span class="header-buddy" style="margin-bottom:-4px"><svg width="26" height="39" viewBox="0 0 26 39"><circle cx="13" cy="6" r="5"/><line x1="13" y1="11" x2="13" y2="24"/><line x1="13" y1="16" x2="6" y2="12"/><line x1="13" y1="16" x2="20" y2="12"/><line x1="13" y1="24" x2="6" y2="34"/><line x1="13" y1="24" x2="20" y2="34"/></svg></span>
+  </div>
   <div class="search">
     <input type="text" id="search" placeholder="搜索项目、作者、语言..." autocomplete="off">
   </div>
 </header>
+
+<!-- 漂浮火柴人 -->
+<div class="stick-figure sf1"><svg viewBox="0 0 40 60"><circle cx="20" cy="8" r="7"/><line x1="20" y1="15" x2="20" y2="36"/><line x1="20" y1="22" x2="10" y2="16"/><line x1="20" y1="22" x2="30" y2="16"/><line x1="20" y1="36" x2="10" y2="52"/><line x1="20" y1="36" x2="30" y2="52"/></svg></div>
+<div class="stick-figure sf2"><svg viewBox="0 0 40 60"><circle cx="20" cy="8" r="7"/><line x1="20" y1="15" x2="20" y2="36"/><line x1="20" y1="22" x2="10" y2="16"/><line x1="20" y1="22" x2="30" y2="16"/><line x1="20" y1="36" x2="10" y2="52"/><line x1="20" y1="36" x2="30" y2="52"/></svg></div>
+<div class="stick-figure sf3"><svg viewBox="0 0 40 60"><circle cx="20" cy="8" r="7"/><line x1="20" y1="15" x2="20" y2="36"/><line x1="20" y1="22" x2="10" y2="16"/><line x1="20" y1="22" x2="30" y2="16"/><line x1="20" y1="36" x2="10" y2="52"/><line x1="20" y1="36" x2="30" y2="52"/></svg></div>
+<div class="stick-figure sf4"><svg viewBox="0 0 40 60"><circle cx="20" cy="8" r="7"/><line x1="20" y1="15" x2="20" y2="36"/><line x1="20" y1="22" x2="10" y2="16"/><line x1="20" y1="22" x2="30" y2="16"/><line x1="20" y1="36" x2="10" y2="52"/><line x1="20" y1="36" x2="30" y2="52"/></svg></div>
+<!-- 双人火柴人 -->
+<div class="buddy-stick bs1"><svg viewBox="0 0 70 120"><circle cx="25" cy="12" r="8"/><line x1="25" y1="20" x2="25" y2="55"/><line x1="25" y1="30" x2="12" y2="22"/><line x1="25" y1="30" x2="38" y2="42"/><line x1="25" y1="55" x2="14" y2="80"/><line x1="25" y1="55" x2="36" y2="80"/><circle cx="55" cy="12" r="8"/><line x1="55" y1="20" x2="55" y2="55"/><line x1="55" y1="30" x2="42" y2="22"/><line x1="55" y1="30" x2="68" y2="42"/><line x1="55" y1="55" x2="44" y2="80"/><line x1="55" y1="55" x2="66" y2="80"/><line x1="38" y1="42" x2="42" y2="22" stroke-width="0.8" stroke-dasharray="4 3" opacity="0.5"/></svg></div>
+<div class="buddy-stick bs2"><svg viewBox="0 0 70 120"><circle cx="20" cy="12" r="9"/><line x1="20" y1="21" x2="20" y2="55"/><line x1="20" y1="30" x2="6" y2="22"/><line x1="20" y1="30" x2="34" y2="38"/><line x1="20" y1="55" x2="8" y2="80"/><line x1="20" y1="55" x2="32" y2="80"/><circle cx="50" cy="12" r="9"/><line x1="50" y1="21" x2="50" y2="55"/><line x1="50" y1="30" x2="36" y2="22"/><line x1="50" y1="30" x2="64" y2="38"/><line x1="50" y1="55" x2="38" y2="80"/><line x1="50" y1="55" x2="62" y2="80"/><line x1="34" y1="38" x2="36" y2="22" stroke-width="0.8" stroke-dasharray="4 3" opacity="0.5"/></svg></div>
 
 <div class="container">
   <div class="grid" id="grid"></div>
