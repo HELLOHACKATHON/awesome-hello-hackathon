@@ -28,5 +28,12 @@
       "openclaw-kimi-video",
       "xiaohongshu-auto-ops"
     ]
+  },
+  {
+    "username": "test-user-9527",
+    "repos": [
+      "hello-world-demo",
+      "ai-chat-bot"
+    ]
   }
 ]
