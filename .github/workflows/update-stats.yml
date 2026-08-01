@@ -1,0 +1,33 @@
+name: 更新榜单
+
+on:
+  schedule:
+    # 每周一早上 8:07（UTC 0:07，错开整点高峰）
+    - cron: '7 0 * * 1'
+  workflow_dispatch:  # 手动触发
+  push:
+    paths:
+      - 'data/members.json'  # 有新成员加入时立即更新
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 更新榜单
+        run: node scripts/update.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 提交更新
+        run: |
+          git config user.name 'hello-bot'
+          git config user.email 'bot@hellohackathon.dev'
+          git add README.md
+          git diff --staged --quiet || git commit -m "📊 更新项目榜单 [skip ci]"
+          git push
