@@ -24,10 +24,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: 生成展示页
+        run: node scripts/build-page.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: 提交更新
         run: |
           git config user.name 'hello-bot'
           git config user.email 'bot@hellohackathon.dev'
-          git add README.md
+          git add README.md index.html
           git diff --staged --quiet || git commit -m "📊 更新项目榜单 [skip ci]"
           git push

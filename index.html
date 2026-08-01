@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hello 黑客松 — 社区项目墙</title>
+<meta name="description" content="hello 黑客松社区项目展示 — 20 个项目，2756 Stars">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='25' x='2' font-size='26'>👋</text></svg>">
+<style>
+:root {
+  --bg: #fafafa;
+  --bg-card: #fff;
+  --text: #1a1a1a;
+  --text-secondary: #666;
+  --text-muted: #999;
+  --border: #eaeaea;
+  --accent: #e1624e;
+  --star: #e8b430;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-hover: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0d0d;
+    --bg-card: #161616;
+    --text: #e5e5e5;
+    --text-secondary: #999;
+    --text-muted: #666;
+    --border: #262626;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-hover: 0 4px 20px rgba(0,0,0,0.5);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  padding: 3rem 1.5rem 2rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  font-size: clamp(1.5rem, 1rem + 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.stats strong {
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.search {
+  max-width: 480px;
+  margin: 1.5rem auto 0;
+}
+
+.search input {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search input:focus {
+  border-color: var(--accent);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s, transform 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.card-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.card-owner {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.card-owner img {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+.star-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--star);
+  font-weight: 600;
+}
+
+.lang-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+footer {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.empty {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-muted);
+}
+
+.rank {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-width: 1.2rem;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>👋 hello 黑客松 · 项目墙</h1>
+  <p>社区成员的开源项目，按 Star 自动排名</p>
+  <div class="stats">
+    <span><strong>20</strong> 个项目</span>
+    <span><strong>2,756</strong> Stars</span>
+    <span>更新于 2026-08-01</span>
+  </div>
+  <div class="search">
+    <input type="text" id="search" placeholder="搜索项目、作者、语言..." autocomplete="off">
+  </div>
+</header>
+
+<div class="container">
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">没有匹配的项目</div>
+</div>
+
+<footer>
+  <p>Made with ❤️ by <a href="https://github.com/HELLOHACKATHON">HELLOHACKATHON</a> ·
+  <a href="https://github.com/HELLOHACKATHON/awesome-hello-hackathon/issues/new/choose">加入项目墙</a> ·
+  <a href="https://github.com/HELLOHACKATHON/awesome-hello-hackathon">GitHub</a></p>
+</footer>
+
+<script>
+const PROJECTS = [{"name":"Auto-Redbook-Skills","full_name":"comeonzhj/Auto-Redbook-Skills","description":" 一个自动撰写小红书笔记，自动生成图片，自动发布的 Skills","stars":2076,"language":"Python","url":"https://github.com/comeonzhj/Auto-Redbook-Skills","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-04-01T05:19:45Z"},{"name":"AutoContents","full_name":"comeonzhj/AutoContents","description":"基于 RSS 的 AI 资讯聚合、内容创作与 Agent 自动化工具","stars":355,"language":"JavaScript","url":"https://github.com/comeonzhj/AutoContents","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-03-10T14:34:27Z"},{"name":"easy-skills","full_name":"comeonzhj/easy-skills","description":"Skills 安装助手 - 一键安装 Claude Code，管理技能包","stars":79,"language":"TypeScript","url":"https://github.com/comeonzhj/easy-skills","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-01-12T07:59:24Z"},{"name":"jimengpic-mcp","full_name":"comeonzhj/jimengpic-mcp","description":"使用即梦 API 生成图片的 MCP 服务","stars":60,"language":"JavaScript","url":"https://github.com/comeonzhj/jimengpic-mcp","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2025-06-10T03:49:50Z"},{"name":"howPrompt","full_name":"comeonzhj/howPrompt","description":"A prompt word for a driver that decomposes the Claude Code open source project |  一个驱动 Claude Code 拆","stars":59,"language":"","url":"https://github.com/comeonzhj/howPrompt","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-02-07T16:20:48Z"},{"name":"article2redbook","full_name":"comeonzhj/article2redbook","description":"使用 AI 总结文章，转成小红书图文的工具，可在线预览效果","stars":54,"language":"JavaScript","url":"https://github.com/comeonzhj/article2redbook","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2025-06-24T13:49:13Z"},{"name":"Prompt_Manager","full_name":"comeonzhj/Prompt_Manager","description":"一个提示词管理工具，可以配置模型 API 进行调试，记录每次调试的提示词和模型返回，包含一个简单版本管理。","stars":21,"language":"TypeScript","url":"https://github.com/comeonzhj/Prompt_Manager","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2024-12-07T13:52:26Z"},{"name":"WorkBuddy-theme-skill","full_name":"comeonzhj/WorkBuddy-theme-skill","description":"Create, validate, preview, switch, and safely apply runtime themes for the WorkBuddy Electron deskto","stars":17,"language":"CSS","url":"https://github.com/comeonzhj/WorkBuddy-theme-skill","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-07-18T14:42:35Z"},{"name":"chatline","full_name":"comeonzhj/chatline","description":"在 AI 对话页面显示实时目录大纲的 Chrome 扩展","stars":10,"language":"JavaScript","url":"https://github.com/comeonzhj/chatline","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2025-12-08T05:04:51Z"},{"name":"DAMNCOOL-slides-skill","full_name":"comeonzhj/DAMNCOOL-slides-skill","description":"一个让 Agent 生成演示效果更酷网页PPT的 Skills | A Skill that let agent makes slides cool","stars":6,"language":"CSS","url":"https://github.com/comeonzhj/DAMNCOOL-slides-skill","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-04-27T08:57:24Z"},{"name":"S-Recommendations","full_name":"comeonzhj/S-Recommendations","description":"提取小红书、抖音、B站、百度、Google搜索推荐词，导出为 md 或 csv，支持三级下钻","stars":5,"language":"JavaScript","url":"https://github.com/comeonzhj/S-Recommendations","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2025-05-04T08:37:14Z"},{"name":"job-hunter","full_name":"comeonzhj/job-hunter","description":"Loop Engineering 实践案例 — AI 求职岗位自动发现系统。事件驱动 + 定时轮询 + 飞书文档交互 + 偏好学习。","stars":5,"language":"Shell","url":"https://github.com/comeonzhj/job-hunter","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-06-15T09:35:05Z"},{"name":"ws-workspace","full_name":"comeonzhj/ws-workspace","description":"HTML collaboration workspace for AI agents and humans. Agents add components via CLI, humans interac","stars":4,"language":"HTML","url":"https://github.com/comeonzhj/ws-workspace","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-05-11T16:27:48Z"},{"name":"kimi-search-skill","full_name":"comeonzhj/kimi-search-skill","description":"Agent skill for web search using Kimi (Moonshot AI) API","stars":3,"language":"Python","url":"https://github.com/comeonzhj/kimi-search-skill","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-03-17T08:32:49Z"},{"name":"a2a-protocol","full_name":"let5sne/a2a-protocol","description":"Agent-to-Agent Communication Protocol - Lightweight decentralized protocol for AI agents to discover","stars":1,"language":"HTML","url":"https://github.com/let5sne/a2a-protocol","owner":"let5sne","owner_url":"https://github.com/let5sne","owner_avatar":"https://avatars.githubusercontent.com/u/3231367?v=4","updated_at":"2026-06-01T00:25:26Z"},{"name":"openclaw-kimi-video","full_name":"let5sne/openclaw-kimi-video","description":"OpenClaw plugin for video analysis using Kimi K2.5 API","stars":1,"language":"TypeScript","url":"https://github.com/let5sne/openclaw-kimi-video","owner":"let5sne","owner_url":"https://github.com/let5sne","owner_avatar":"https://avatars.githubusercontent.com/u/3231367?v=4","updated_at":"2026-01-31T19:05:48Z"},{"name":"yuelao-skill","full_name":"let5sne/yuelao-skill","description":"月老 — AI 婚恋顾问 Agent Skill + 两层匹配后端（基于 zwbao/hongniang-skill）","stars":0,"language":"JavaScript","url":"https://github.com/let5sne/yuelao-skill","owner":"let5sne","owner_url":"https://github.com/let5sne","owner_avatar":"https://avatars.githubusercontent.com/u/3231367?v=4","updated_at":"2026-07-31T03:16:44Z"},{"name":"pathcopy","full_name":"let5sne/pathcopy","description":"macOS Finder right-click extension to copy full file and folder paths for AI workflows","stars":0,"language":"Swift","url":"https://github.com/let5sne/pathcopy","owner":"let5sne","owner_url":"https://github.com/let5sne","owner_avatar":"https://avatars.githubusercontent.com/u/3231367?v=4","updated_at":"2026-07-01T15:59:34Z"},{"name":"SnowClip","full_name":"let5sne/SnowClip","description":"SnowClip是一个浏览器扩展，旨在将网页内容转换为大语言模型（LLM）友好的格式（Markdown、JSON、XML）","stars":0,"language":"HTML","url":"https://github.com/let5sne/SnowClip","owner":"let5sne","owner_url":"https://github.com/let5sne","owner_avatar":"https://avatars.githubusercontent.com/u/3231367?v=4","updated_at":"2026-06-22T03:06:54Z"},{"name":"xiaohongshu-auto-ops","full_name":"let5sne/xiaohongshu-auto-ops","description":"Xiaohongshu automation skill: image rendering + browser-based publishing","stars":0,"language":"CSS","url":"https://github.com/let5sne/xiaohongshu-auto-ops","owner":"let5sne","owner_url":"https://github.com/let5sne","owner_avatar":"https://avatars.githubusercontent.com/u/3231367?v=4","updated_at":"2026-03-06T18:54:17Z"}];
+
+const LANG_COLORS = {
+  JavaScript:'#f7df1e', TypeScript:'#3178c6', Python:'#3572a5', CSS:'#563d7c',
+  HTML:'#e34c26', Shell:'#89e051', Swift:'#f05138', Java:'#b07219',
+  Go:'#00add8', Rust:'#dea584', Ruby:'#701516', 'C#':'#178600',
+  'C++':'#f34b7d', C:'#555', Vue:'#41b883', Svelte:'#ff3e00',
+};
+
+function langColor(lang) { return LANG_COLORS[lang] || '#888'; }
+
+function timeAgo(dateStr) {
+  if (!dateStr) return '';
+  const d = new Date(dateStr);
+  const now = new Date();
+  const diff = Math.floor((now - d) / (1000 * 60 * 60 * 24));
+  if (diff < 1) return '今天';
+  if (diff < 30) return diff + '天前';
+  if (diff < 365) return Math.floor(diff / 30) + '个月前';
+  return Math.floor(diff / 365) + '年前';
+}
+
+function render(projects) {
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('empty');
+  if (projects.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  grid.innerHTML = projects.map((p, i) => `
+    <a class="card" href="${p.url}" target="_blank" rel="noopener">
+      <div class="card-top">
+        <span class="card-title">${p.name}</span>
+        <span class="star-badge">★ ${p.stars}</span>
+      </div>
+      <div class="card-desc">${p.description || '暂无简介'}</div>
+      <div class="card-meta">
+        <span class="rank">#${i + 1}</span>
+        ${p.language ? `<span class="lang-dot" style="background:${langColor(p.language)}" title="${p.language}"></span> ${p.language}` : ''}
+        <span class="card-owner">
+          <img src="${p.owner_avatar}&s=36" alt="" loading="lazy">
+          @${p.owner}
+        </span>
+        <span style="margin-left:auto">${timeAgo(p.updated_at)}</span>
+      </div>
+    </a>
+  `).join('');
+}
+
+document.getElementById('search').addEventListener('input', function(e) {
+  const q = e.target.value.toLowerCase();
+  render(PROJECTS.filter(p =>
+    p.name.toLowerCase().includes(q) ||
+    p.owner.toLowerCase().includes(q) ||
+    (p.language || '').toLowerCase().includes(q) ||
+    (p.description || '').toLowerCase().includes(q)
+  ));
+});
+
+render(PROJECTS);
+</script>
+</body>
+</html>
