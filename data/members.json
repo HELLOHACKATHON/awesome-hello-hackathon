@@ -28,5 +28,12 @@
       "openclaw-kimi-video",
       "xiaohongshu-auto-ops"
     ]
+  },
+  {
+    "username": "demo-builder",
+    "repos": [
+      "cool-ai-tool",
+      "weekend-project"
+    ]
   }
 ]
