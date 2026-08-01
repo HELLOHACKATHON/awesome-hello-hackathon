@@ -35,6 +35,6 @@ jobs:
           git add data/members.json README.md
           git diff --staged --quiet || git commit -m "收录 @${{ github.event.issue.user.login }} 的项目 [skip ci]"
           git push
-          gh issue close ${{ github.event.issue.number }} -r "已收录 ✅ 榜单已更新 https://github.com/HELLOHACKATHON/awesome-hello-hackathon"
+          gh issue close ${{ github.event.issue.number }} -r completed -c "已收录 ✅ 榜单已更新：https://github.com/HELLOHACKATHON/awesome-hello-hackathon"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
