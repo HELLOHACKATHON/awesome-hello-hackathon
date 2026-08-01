@@ -1,0 +1,22 @@
+name: 加入项目墙
+description: 填表提交，自动上榜，按 Star 排序
+title: "add @"
+labels: ["submission"]
+body:
+  - type: input
+    id: username
+    attributes:
+      label: GitHub 用户名
+      placeholder: "例如 comeonzhj"
+    validations:
+      required: true
+  - type: textarea
+    id: repos
+    attributes:
+      label: 仓库名，一行一个
+      description: 只要仓库名，不要完整 URL
+      placeholder: |
+        Auto-Redbook-Skills
+        WorkBuddy-theme-skill
+    validations:
+      required: true

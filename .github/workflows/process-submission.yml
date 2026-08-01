@@ -1,0 +1,40 @@
+name: 处理投稿
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  process:
+    if: contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 解析 Issue 并更新 members.json
+        run: node scripts/process-submission.mjs
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+
+      - name: 更新榜单
+        run: node scripts/update.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 提交并关闭 Issue
+        run: |
+          git config user.name 'hello-bot'
+          git config user.email 'bot@hellohackathon.dev'
+          git add data/members.json README.md
+          git diff --staged --quiet || git commit -m "收录 @${{ github.event.issue.user.login }} 的项目 [skip ci]"
+          git push
+          gh issue close ${{ github.event.issue.number }} -r "已收录 ✅ 榜单已更新 https://github.com/HELLOHACKATHON/awesome-hello-hackathon"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
