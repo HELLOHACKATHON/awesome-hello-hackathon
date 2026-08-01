@@ -62,23 +62,22 @@ function generateHTML(projects) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hello 黑客松 — 社区项目墙</title>
 <meta name="description" content="hello 黑客松社区项目展示 — ${projects.length} 个项目，${totalStars} Stars">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='8' r='4' fill='none' stroke='%2300ff88' stroke-width='2'/><line x1='16' y1='12' x2='16' y2='20' stroke='%2300ff88' stroke-width='2'/><line x1='16' y1='15' x2='10' y2='12' stroke='%2300ff88' stroke-width='2'/><line x1='16' y1='15' x2='22' y2='12' stroke='%2300ff88' stroke-width='2'/><line x1='16' y1='20' x2='10' y2='28' stroke='%2300ff88' stroke-width='2'/><line x1='16' y1='20' x2='22' y2='28' stroke='%2300ff88' stroke-width='2'/></svg>">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='8' r='4' fill='none' stroke='%23555' stroke-width='2'/><line x1='16' y1='12' x2='16' y2='20' stroke='%23555' stroke-width='2'/><line x1='16' y1='15' x2='10' y2='12' stroke='%23555' stroke-width='2'/><line x1='16' y1='15' x2='22' y2='12' stroke='%23555' stroke-width='2'/><line x1='16' y1='20' x2='10' y2='28' stroke='%23555' stroke-width='2'/><line x1='16' y1='20' x2='22' y2='28' stroke='%23555' stroke-width='2'/></svg>">
 <style>
 :root {
-  --bg: #0a0a0c;
-  --bg-card: #111115;
-  --text: #e0e0e0;
-  --text-secondary: #9090a0;
-  --text-muted: #585868;
-  --border: #1e1e28;
-  --border-glow: #2a2a38;
-  --accent: #00ff88;
-  --accent2: #7b61ff;
-  --accent3: #ff5e5e;
-  --star: #ffbe3f;
-  --glow-green: rgba(0,255,136,0.12);
-  --glow-purple: rgba(123,97,255,0.08);
+  --bg: #fff;
+  --bg-card: #fff;
+  --text: #1a1a1a;
+  --text-secondary: #666;
+  --text-muted: #aaa;
+  --border: #e8e8e8;
+  --border-glow: #ddd;
+  --accent: #333;
+  --accent2: #777;
+  --accent3: #e1624e;
+  --star: #f0a030;
+  --glow: rgba(0,0,0,0.04);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -92,7 +91,7 @@ body {
   overflow-x: hidden;
 }
 
-/* 背景动效：扫描线 */
+/* 背景动效 */
 body::before {
   content: "";
   position: fixed;
@@ -100,22 +99,7 @@ body::before {
   pointer-events: none;
   z-index: -1;
   background:
-    radial-gradient(ellipse 120% 60% at 50% -10%, rgba(123,97,255,0.06), transparent 60%),
-    radial-gradient(ellipse 80% 40% at 80% 80%, rgba(0,255,136,0.04), transparent 50%);
-}
-
-/* 背景网格 */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: radial-gradient(ellipse 100% 100% at 50% 0%, black 30%, transparent 70%);
+    radial-gradient(ellipse 120% 60% at 50% -10%, rgba(0,0,0,0.02), transparent 60%);
 }
 
 header {
@@ -139,14 +123,9 @@ header h1 {
   font-size: clamp(1.6rem, 1rem + 3.5vw, 2.4rem);
   font-weight: 700;
   letter-spacing: -0.02em;
+  color: var(--text);
   margin-bottom: 0.5rem;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
-
-header h1 span { color: var(--text); -webkit-text-fill-color: var(--text); }
 
 header p {
   color: var(--text-secondary);
@@ -190,7 +169,7 @@ header p {
 
 .search input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--glow-green);
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.04);
 }
 
 .search::before {
@@ -199,7 +178,7 @@ header p {
   left: 0.9rem;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--accent);
+  color: var(--text-muted);
   font-weight: 700;
   font-size: 0.85rem;
   pointer-events: none;
@@ -233,26 +212,10 @@ header p {
   overflow: hidden;
 }
 
-/* 卡片 hover 发光线 */
-.card::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  opacity: 0;
-  transition: opacity 0.25s;
-  z-index: -1;
-}
-
 .card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 0 24px var(--glow-green), 0 4px 16px rgba(0,0,0,0.4);
+  border-color: #ccc;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
   transform: translateY(-2px);
-}
-
-.card:hover::before {
-  opacity: 0.08;
 }
 
 .card-top {
@@ -271,7 +234,7 @@ header p {
 
 .card-title::before {
   content: "$ ";
-  color: var(--accent);
+  color: var(--text-muted);
   font-weight: 400;
 }
 
@@ -283,7 +246,7 @@ header p {
   font-size: 0.8rem;
   font-weight: 700;
   flex-shrink: 0;
-  background: rgba(255,190,63,0.1);
+  background: rgba(240,160,48,0.08);
   padding: 0.15rem 0.5rem;
   border-radius: 0.25rem;
 }
@@ -367,11 +330,11 @@ footer::before {
 }
 
 footer a {
-  color: var(--accent);
+  color: #555;
   text-decoration: none;
 }
 
-footer a:hover { text-decoration: underline; }
+footer a:hover { text-decoration: underline; color: #333; }
 
 .empty {
   text-align: center;
@@ -387,7 +350,7 @@ footer a:hover { text-decoration: underline; }
   opacity: 0.06;
   animation: floaty 12s ease-in-out infinite;
 }
-.stick-figure svg { stroke: var(--accent); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.stick-figure svg { stroke: #ccc; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .sf1 { top: 15%; left: 5%; width: 60px; height: 90px; animation-delay: 0s; }
 .sf2 { top: 60%; right: 8%; width: 45px; height: 68px; animation-delay: -4s; opacity: 0.04; }
 .sf3 { top: 35%; right: 15%; width: 50px; height: 75px; animation-delay: -8s; }
@@ -426,7 +389,7 @@ footer a:hover { text-decoration: underline; }
 }
 .header-buddy { transition: opacity 0.3s; }
 .header-buddy:hover { opacity: 1; }
-.header-buddy svg { stroke: var(--accent2); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.header-buddy svg { stroke: #ccc; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (max-width: 640px) {
   .grid { grid-template-columns: 1fr; }

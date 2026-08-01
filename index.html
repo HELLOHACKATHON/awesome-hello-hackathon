@@ -4,24 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hello 黑客松 — 社区项目墙</title>
-<meta name="description" content="hello 黑客松社区项目展示 — 20 个项目，2756 Stars">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='8' r='4' fill='none' stroke='%2300ff88' stroke-width='2'/><line x1='16' y1='12' x2='16' y2='20' stroke='%2300ff88' stroke-width='2'/><line x1='16' y1='15' x2='10' y2='12' stroke='%2300ff88' stroke-width='2'/><line x1='16' y1='15' x2='22' y2='12' stroke='%2300ff88' stroke-width='2'/><line x1='16' y1='20' x2='10' y2='28' stroke='%2300ff88' stroke-width='2'/><line x1='16' y1='20' x2='22' y2='28' stroke='%2300ff88' stroke-width='2'/></svg>">
+<meta name="description" content="hello 黑客松社区项目展示 — 0 个项目，0 Stars">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='8' r='4' fill='none' stroke='%23555' stroke-width='2'/><line x1='16' y1='12' x2='16' y2='20' stroke='%23555' stroke-width='2'/><line x1='16' y1='15' x2='10' y2='12' stroke='%23555' stroke-width='2'/><line x1='16' y1='15' x2='22' y2='12' stroke='%23555' stroke-width='2'/><line x1='16' y1='20' x2='10' y2='28' stroke='%23555' stroke-width='2'/><line x1='16' y1='20' x2='22' y2='28' stroke='%23555' stroke-width='2'/></svg>">
 <style>
 :root {
-  --bg: #0a0a0c;
-  --bg-card: #111115;
-  --text: #e0e0e0;
-  --text-secondary: #9090a0;
-  --text-muted: #585868;
-  --border: #1e1e28;
-  --border-glow: #2a2a38;
-  --accent: #00ff88;
-  --accent2: #7b61ff;
-  --accent3: #ff5e5e;
-  --star: #ffbe3f;
-  --glow-green: rgba(0,255,136,0.12);
-  --glow-purple: rgba(123,97,255,0.08);
+  --bg: #fff;
+  --bg-card: #fff;
+  --text: #1a1a1a;
+  --text-secondary: #666;
+  --text-muted: #aaa;
+  --border: #e8e8e8;
+  --border-glow: #ddd;
+  --accent: #333;
+  --accent2: #777;
+  --accent3: #e1624e;
+  --star: #f0a030;
+  --glow: rgba(0,0,0,0.04);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,7 +34,7 @@ body {
   overflow-x: hidden;
 }
 
-/* 背景动效：扫描线 */
+/* 背景动效 */
 body::before {
   content: "";
   position: fixed;
@@ -43,22 +42,7 @@ body::before {
   pointer-events: none;
   z-index: -1;
   background:
-    radial-gradient(ellipse 120% 60% at 50% -10%, rgba(123,97,255,0.06), transparent 60%),
-    radial-gradient(ellipse 80% 40% at 80% 80%, rgba(0,255,136,0.04), transparent 50%);
-}
-
-/* 背景网格 */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: radial-gradient(ellipse 100% 100% at 50% 0%, black 30%, transparent 70%);
+    radial-gradient(ellipse 120% 60% at 50% -10%, rgba(0,0,0,0.02), transparent 60%);
 }
 
 header {
@@ -82,14 +66,9 @@ header h1 {
   font-size: clamp(1.6rem, 1rem + 3.5vw, 2.4rem);
   font-weight: 700;
   letter-spacing: -0.02em;
+  color: var(--text);
   margin-bottom: 0.5rem;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
-
-header h1 span { color: var(--text); -webkit-text-fill-color: var(--text); }
 
 header p {
   color: var(--text-secondary);
@@ -133,7 +112,7 @@ header p {
 
 .search input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--glow-green);
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.04);
 }
 
 .search::before {
@@ -142,7 +121,7 @@ header p {
   left: 0.9rem;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--accent);
+  color: var(--text-muted);
   font-weight: 700;
   font-size: 0.85rem;
   pointer-events: none;
@@ -176,26 +155,10 @@ header p {
   overflow: hidden;
 }
 
-/* 卡片 hover 发光线 */
-.card::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  opacity: 0;
-  transition: opacity 0.25s;
-  z-index: -1;
-}
-
 .card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 0 24px var(--glow-green), 0 4px 16px rgba(0,0,0,0.4);
+  border-color: #ccc;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
   transform: translateY(-2px);
-}
-
-.card:hover::before {
-  opacity: 0.08;
 }
 
 .card-top {
@@ -214,7 +177,7 @@ header p {
 
 .card-title::before {
   content: "$ ";
-  color: var(--accent);
+  color: var(--text-muted);
   font-weight: 400;
 }
 
@@ -226,7 +189,7 @@ header p {
   font-size: 0.8rem;
   font-weight: 700;
   flex-shrink: 0;
-  background: rgba(255,190,63,0.1);
+  background: rgba(240,160,48,0.08);
   padding: 0.15rem 0.5rem;
   border-radius: 0.25rem;
 }
@@ -310,11 +273,11 @@ footer::before {
 }
 
 footer a {
-  color: var(--accent);
+  color: #555;
   text-decoration: none;
 }
 
-footer a:hover { text-decoration: underline; }
+footer a:hover { text-decoration: underline; color: #333; }
 
 .empty {
   text-align: center;
@@ -330,7 +293,7 @@ footer a:hover { text-decoration: underline; }
   opacity: 0.06;
   animation: floaty 12s ease-in-out infinite;
 }
-.stick-figure svg { stroke: var(--accent); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.stick-figure svg { stroke: #ccc; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .sf1 { top: 15%; left: 5%; width: 60px; height: 90px; animation-delay: 0s; }
 .sf2 { top: 60%; right: 8%; width: 45px; height: 68px; animation-delay: -4s; opacity: 0.04; }
 .sf3 { top: 35%; right: 15%; width: 50px; height: 75px; animation-delay: -8s; }
@@ -369,7 +332,7 @@ footer a:hover { text-decoration: underline; }
 }
 .header-buddy { transition: opacity 0.3s; }
 .header-buddy:hover { opacity: 1; }
-.header-buddy svg { stroke: var(--accent2); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.header-buddy svg { stroke: #ccc; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (max-width: 640px) {
   .grid { grid-template-columns: 1fr; }
@@ -384,8 +347,8 @@ footer a:hover { text-decoration: underline; }
   <h1>👋 hello 黑客松 · 项目墙</h1>
   <p>社区成员的开源项目，按 Star 自动排名</p>
   <div class="stats">
-    <span><strong>20</strong> 个项目</span>
-    <span><strong>2,756</strong> Stars</span>
+    <span><strong>0</strong> 个项目</span>
+    <span><strong>0</strong> Stars</span>
     <span>更新于 2026-08-01</span>
   </div>
   <div class="header-buddies">
@@ -420,7 +383,7 @@ footer a:hover { text-decoration: underline; }
 </footer>
 
 <script>
-const PROJECTS = [{"name":"Auto-Redbook-Skills","full_name":"comeonzhj/Auto-Redbook-Skills","description":" 一个自动撰写小红书笔记，自动生成图片，自动发布的 Skills","stars":2076,"language":"Python","url":"https://github.com/comeonzhj/Auto-Redbook-Skills","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-04-01T05:19:45Z"},{"name":"AutoContents","full_name":"comeonzhj/AutoContents","description":"基于 RSS 的 AI 资讯聚合、内容创作与 Agent 自动化工具","stars":355,"language":"JavaScript","url":"https://github.com/comeonzhj/AutoContents","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-03-10T14:34:27Z"},{"name":"easy-skills","full_name":"comeonzhj/easy-skills","description":"Skills 安装助手 - 一键安装 Claude Code，管理技能包","stars":79,"language":"TypeScript","url":"https://github.com/comeonzhj/easy-skills","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-01-12T07:59:24Z"},{"name":"jimengpic-mcp","full_name":"comeonzhj/jimengpic-mcp","description":"使用即梦 API 生成图片的 MCP 服务","stars":60,"language":"JavaScript","url":"https://github.com/comeonzhj/jimengpic-mcp","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2025-06-10T03:49:50Z"},{"name":"howPrompt","full_name":"comeonzhj/howPrompt","description":"A prompt word for a driver that decomposes the Claude Code open source project |  一个驱动 Claude Code 拆","stars":59,"language":"","url":"https://github.com/comeonzhj/howPrompt","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-02-07T16:20:48Z"},{"name":"article2redbook","full_name":"comeonzhj/article2redbook","description":"使用 AI 总结文章，转成小红书图文的工具，可在线预览效果","stars":54,"language":"JavaScript","url":"https://github.com/comeonzhj/article2redbook","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2025-06-24T13:49:13Z"},{"name":"Prompt_Manager","full_name":"comeonzhj/Prompt_Manager","description":"一个提示词管理工具，可以配置模型 API 进行调试，记录每次调试的提示词和模型返回，包含一个简单版本管理。","stars":21,"language":"TypeScript","url":"https://github.com/comeonzhj/Prompt_Manager","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2024-12-07T13:52:26Z"},{"name":"WorkBuddy-theme-skill","full_name":"comeonzhj/WorkBuddy-theme-skill","description":"Create, validate, preview, switch, and safely apply runtime themes for the WorkBuddy Electron deskto","stars":17,"language":"CSS","url":"https://github.com/comeonzhj/WorkBuddy-theme-skill","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-07-18T14:42:35Z"},{"name":"chatline","full_name":"comeonzhj/chatline","description":"在 AI 对话页面显示实时目录大纲的 Chrome 扩展","stars":10,"language":"JavaScript","url":"https://github.com/comeonzhj/chatline","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2025-12-08T05:04:51Z"},{"name":"DAMNCOOL-slides-skill","full_name":"comeonzhj/DAMNCOOL-slides-skill","description":"一个让 Agent 生成演示效果更酷网页PPT的 Skills | A Skill that let agent makes slides cool","stars":6,"language":"CSS","url":"https://github.com/comeonzhj/DAMNCOOL-slides-skill","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-04-27T08:57:24Z"},{"name":"S-Recommendations","full_name":"comeonzhj/S-Recommendations","description":"提取小红书、抖音、B站、百度、Google搜索推荐词，导出为 md 或 csv，支持三级下钻","stars":5,"language":"JavaScript","url":"https://github.com/comeonzhj/S-Recommendations","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2025-05-04T08:37:14Z"},{"name":"job-hunter","full_name":"comeonzhj/job-hunter","description":"Loop Engineering 实践案例 — AI 求职岗位自动发现系统。事件驱动 + 定时轮询 + 飞书文档交互 + 偏好学习。","stars":5,"language":"Shell","url":"https://github.com/comeonzhj/job-hunter","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-06-15T09:35:05Z"},{"name":"ws-workspace","full_name":"comeonzhj/ws-workspace","description":"HTML collaboration workspace for AI agents and humans. Agents add components via CLI, humans interac","stars":4,"language":"HTML","url":"https://github.com/comeonzhj/ws-workspace","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-05-11T16:27:48Z"},{"name":"kimi-search-skill","full_name":"comeonzhj/kimi-search-skill","description":"Agent skill for web search using Kimi (Moonshot AI) API","stars":3,"language":"Python","url":"https://github.com/comeonzhj/kimi-search-skill","owner":"comeonzhj","owner_url":"https://github.com/comeonzhj","owner_avatar":"https://avatars.githubusercontent.com/u/23088731?v=4","updated_at":"2026-03-17T08:32:49Z"},{"name":"a2a-protocol","full_name":"let5sne/a2a-protocol","description":"Agent-to-Agent Communication Protocol - Lightweight decentralized protocol for AI agents to discover","stars":1,"language":"HTML","url":"https://github.com/let5sne/a2a-protocol","owner":"let5sne","owner_url":"https://github.com/let5sne","owner_avatar":"https://avatars.githubusercontent.com/u/3231367?v=4","updated_at":"2026-06-01T00:25:26Z"},{"name":"openclaw-kimi-video","full_name":"let5sne/openclaw-kimi-video","description":"OpenClaw plugin for video analysis using Kimi K2.5 API","stars":1,"language":"TypeScript","url":"https://github.com/let5sne/openclaw-kimi-video","owner":"let5sne","owner_url":"https://github.com/let5sne","owner_avatar":"https://avatars.githubusercontent.com/u/3231367?v=4","updated_at":"2026-01-31T19:05:48Z"},{"name":"yuelao-skill","full_name":"let5sne/yuelao-skill","description":"月老 — AI 婚恋顾问 Agent Skill + 两层匹配后端（基于 zwbao/hongniang-skill）","stars":0,"language":"JavaScript","url":"https://github.com/let5sne/yuelao-skill","owner":"let5sne","owner_url":"https://github.com/let5sne","owner_avatar":"https://avatars.githubusercontent.com/u/3231367?v=4","updated_at":"2026-07-31T03:16:44Z"},{"name":"pathcopy","full_name":"let5sne/pathcopy","description":"macOS Finder right-click extension to copy full file and folder paths for AI workflows","stars":0,"language":"Swift","url":"https://github.com/let5sne/pathcopy","owner":"let5sne","owner_url":"https://github.com/let5sne","owner_avatar":"https://avatars.githubusercontent.com/u/3231367?v=4","updated_at":"2026-07-01T15:59:34Z"},{"name":"SnowClip","full_name":"let5sne/SnowClip","description":"SnowClip是一个浏览器扩展，旨在将网页内容转换为大语言模型（LLM）友好的格式（Markdown、JSON、XML）","stars":0,"language":"HTML","url":"https://github.com/let5sne/SnowClip","owner":"let5sne","owner_url":"https://github.com/let5sne","owner_avatar":"https://avatars.githubusercontent.com/u/3231367?v=4","updated_at":"2026-06-22T03:06:54Z"},{"name":"xiaohongshu-auto-ops","full_name":"let5sne/xiaohongshu-auto-ops","description":"Xiaohongshu automation skill: image rendering + browser-based publishing","stars":0,"language":"CSS","url":"https://github.com/let5sne/xiaohongshu-auto-ops","owner":"let5sne","owner_url":"https://github.com/let5sne","owner_avatar":"https://avatars.githubusercontent.com/u/3231367?v=4","updated_at":"2026-03-06T18:54:17Z"}];
+const PROJECTS = [];
 
 const LANG_COLORS = {
   JavaScript:'#f7df1e', TypeScript:'#3178c6', Python:'#3572a5', CSS:'#563d7c',
